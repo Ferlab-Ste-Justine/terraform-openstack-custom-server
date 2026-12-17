@@ -15,15 +15,13 @@ It offers a streamlined process for:
 
 - **name**: Name to give to the VM. Used for identification within OpenStack.
 - **power_state**: State of the vm. Should be `active`, `shutoff` or `shelved_offloaded`. Defaults to `active`.
-- **network_port**: Network port to assign to the VM. Should be of type `openstack_networking_port_v2`.
-- **cephfs_network_port**: CephFS network port to assign to the node. Should be of type `openstack_networking_port_v2` or null if not used.
+- **network_ports**: List of network ports to assign to the VM. Should be of type `openstack_networking_port_v2`.
 - **server_group**: Server group to assign to the VM. Should be of type `openstack_compute_servergroup_v2` or null if not used.
 - **image_source**: Source of the VM's image. Provide either an `image_id` (for image-based VMs) or a `volume_id` (for volume-based VMs), but not both. The object structure is:
   - `image_id`: String ID of the image to use.
   - `volume_id`: String ID of the volume to use.
 - **flavor_id**: ID of the VM flavor. Specifies the compute, memory, and storage capacity of the VM.
 - **keypair_name**: Name of the keypair used for SSH access to the VM. 
-- **install_dependencies**: Boolean flag to determine whether to install all dependencies in cloud-init. Defaults to `true`.
 - **cloud_init_configurations**: List of additional cloud-init configurations. Each entry should include:
   - `filename`: A unique and descriptive filename for the cloud-init part.
   - `content`: The content of the cloud-init configuration.

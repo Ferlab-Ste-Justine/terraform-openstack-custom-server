@@ -9,9 +9,11 @@ variable "power_state" {
   default     = "active"
 }
 
-variable "network_port" {
-  description = "Network port to assign to the node. Should be of type openstack_networking_port_v2"
-  type        = any
+variable "network_ports" {
+  type = list(object({
+    id = string
+  }))
+  description = "List of network ports for the instance"
 }
 
 variable "server_group" {
@@ -39,7 +41,6 @@ variable "data_volume_id" {
   default     = ""
 }
 
-
 variable "flavor_id" {
   description = "ID of the VM flavor"
   type        = string
@@ -50,12 +51,6 @@ variable "keypair_name" {
   type        = string
 }
 
-variable "install_dependencies" {
-  description = "Whether to install all dependencies in cloud-init"
-  type        = bool
-  default     = true
-}
-
 variable "cloud_init_configurations" {
   description = "List of cloud-init configurations to add to the vm"
   type        = list(object({
@@ -63,10 +58,4 @@ variable "cloud_init_configurations" {
     content  = string
   }))
   default = []
-}
-
-variable "cephfs_network_port" {
-  description = "CephFS network port to assign to the node. Should be of type openstack_networking_port_v2 or null if not used."
-  type        = any
-  default     = null
 }
